@@ -5,6 +5,7 @@ const PRESETS=[
  {id:'payload-manager',name:'Payload Manager',port:8084,icon:'gridpayload',color:'#f59e0b'},
  {id:'prospero-manager',name:'Prospero Manager',port:7070,icon:'orbitconsole',color:'#0070d1'},
  {id:'shadowmountplus',name:'ShadowMountPlus',port:10101,icon:'wizard',color:'#8b5cf6'},
+ {id:'ps5-download-manager',name:'PS5 Download Manager',port:8130,icon:'ps5download',color:'#06b6d4'},
  {id:'cheatrunner',name:'CheatRunner',port:9999,icon:'gamepad',color:'#ec4899'},
  {id:'pkg-manager',name:'PKG Manager',port:8844,icon:'package',color:'#14b8a6'},
  {id:'ps5-cleanup',name:'PS5 Cleanup',port:9100,icon:'cleanup',color:'#22c55e'}
@@ -24,7 +25,7 @@ const svgWrap=inner=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 // normalizados em canvas 256x256 (www/icons/). A cor de cada portal
 // continua sendo o fundo do tile; o desenho branco fica por cima.
 const pngIcon=file=>'<img class="ic-png" src="icons/'+file+'" alt="" draggable="false">';
-const PNG_ICON_KEYS=['gridpayload','orbitconsole','wizard','cleanup'];
+const PNG_ICON_KEYS=['gridpayload','orbitconsole','wizard','ps5download','cleanup'];
 // DualSense: imagem encaminhada pelo usuário, como máscara na cor do tema (currentColor)
 function dualsenseSvg(cls){return '<span class="ds-mask '+(cls||'')+'" role="img" aria-label="DualSense"></span>';}
 const ICONS={
@@ -32,6 +33,7 @@ const ICONS={
  gridpayload:pngIcon('plm.png'),
  orbitconsole:pngIcon('prospero.png'),
  wizard:pngIcon('shadowmount.png'),
+ ps5download:pngIcon('download.png'),
  cleanup:pngIcon('clean.png'),
  topics:svgWrap('<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18"/><path d="M7 15h.01M11 15h.01"/>'),
  home:svgWrap('<path d="m3 10.5 9-7.5 9 7.5"/><path d="M5.5 9v11.5h13V9"/><path d="M9.8 20.5v-5.7h4.4v5.7"/>'),
@@ -61,7 +63,7 @@ const ICONS={
 // aliases de versões anteriores / backup da web
 ICONS.payload=ICONS.zap; ICONS.disc=ICONS.harddrive; ICONS.wand=ICONS.wizard;
 ICONS.broom=ICONS.cleanup; ICONS.bolt=ICONS.zap;
-const ICON_KEYS=['gamepad','gridpayload','orbitconsole','wizard','cleanup','console','files','folder','terminal','harddrive','monitor','globe','zap','wrench','database','cpu','film','music','camera','wifi','package','rocket','server','download','upload','shield'];
+const ICON_KEYS=['gamepad','gridpayload','orbitconsole','wizard','ps5download','cleanup','console','files','folder','terminal','harddrive','monitor','globe','zap','wrench','database','cpu','film','music','camera','wifi','package','rocket','server','download','upload','shield'];
 // Cores antigas primeiro (valores salvos continuam válidos) + novas.
 const COLORS=['#0070d1','#06b6d4','#8b5cf6','#ec4899','#ef4444','#f97316','#f59e0b','#22c55e','#14b8a6','#64748b','#0284c7','#4f46e5','#9333ea','#c026d3','#e11d48','#65a30d','#ca8a04','#57534e'];
 // Bandeiras em SVG offline (emoji de bandeira vira letras no Windows).

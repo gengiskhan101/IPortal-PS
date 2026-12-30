@@ -9,11 +9,11 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const SEARCH_PORTS = [8084, 9021, 7070, 10101, 9999, 8844, 9100];
+  const SEARCH_PORTS = [8084, 9021, 7070, 10101, 8130, 9999, 8844, 9100];
   const SERVICE_NAMES = {
     8084: 'Payload Manager', 9021: 'ELF Loader', 7070: 'Prospero Manager',
-    10101: 'ShadowMountPlus', 9999: 'CheatRunner', 8844: 'PKG Manager',
-    9100: 'PS5 Cleanup'
+    10101: 'ShadowMountPlus', 8130: 'PS5 Download Manager',
+    9999: 'CheatRunner', 8844: 'PKG Manager', 9100: 'PS5 Cleanup'
   };
 
   function parseIPv4(ip) {
