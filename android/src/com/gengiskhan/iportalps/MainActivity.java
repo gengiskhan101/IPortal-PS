@@ -705,7 +705,7 @@ public class MainActivity extends Activity {
     // Descoberta UDP 9302 (SRCH) + TCP nas portas dos gerenciadores +
     // assinatura HTTP do Payload Manager. Na 9021 só conecta e fecha,
     // nunca envia dados. Só sub-redes privadas /24 das interfaces.
-    private static final int[] SEARCH_PORTS = {8084, 9021, 7070, 10101, 9999, 8844, 9100};
+    private static final int[] SEARCH_PORTS = {8084, 9021, 7070, 10101, 8130, 9999, 8844, 9100};
 
     private static boolean isPrivateIpv4(byte[] a) {
         int b0 = a[0] & 0xFF, b1 = a[1] & 0xFF;
