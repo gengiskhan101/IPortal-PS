@@ -27,6 +27,8 @@
   .version{color:var(--muted);font-size:.9rem}
   .shots{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:44px 0 8px}
   .shots img{width:210px;border-radius:18px;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  .shots-pc{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:18px 0 8px}
+  .shots-pc img{width:min(460px,100%);border-radius:14px;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.5)}
   h2{margin:52px 0 18px;font-size:1.6rem}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;text-align:left}
   .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
@@ -54,8 +56,8 @@
   (ou deixe o app encontrá-lo na rede) e abra cada gerenciador com um toque.</p>
 
   <div class="downloads">
-    <a class="btn" href="https://github.com/gengiskhan101/IPortal-PS/releases/download/v0.1.0-beta/IPortal-PS-0.1.0-beta.apk">⬇ Baixar para Android (APK)</a>
-    <a class="btn" href="https://github.com/gengiskhan101/IPortal-PS/releases/download/v0.1.0-beta/IPortal-PS-0.1.0-beta-win64.zip">⬇ Baixar para Windows (ZIP)</a>
+    <a class="btn" href="https://github.com/gengiskhan101/IPortal-PS/releases/download/v0.1.0-beta/IPortal-PS-0.1.0-beta.apk">⬇ Baixar para Android (APK) — V0.1.0 beta</a>
+    <a class="btn" href="https://github.com/gengiskhan101/IPortal-PS/releases/download/v0.1.0-beta/IPortal-PS-0.1.0-beta-win64.zip">⬇ Baixar para Windows (ZIP) — V0.1.0 beta</a>
     <a class="btn alt" href="https://github.com/gengiskhan101/IPortal-PS">Código-fonte no GitHub</a>
   </div>
   <div class="version">V0.1.0 beta · Android e Windows 64-bit portátil (sem instalar)</div>
@@ -67,10 +69,17 @@
     <img src="screenshots/04-idiomas.png" alt="12 idiomas">
   </div>
 
+  <h2>No PC (Windows)</h2>
+  <div class="shots-pc">
+    <img src="screenshots/07-pc-tela-inicial.png" alt="Tela inicial do IPortal PS no PC">
+    <img src="screenshots/08-pc-busca-ps5-na-rede.png" alt="Buscar PS5 na rede no PC">
+    <img src="screenshots/09-pc-lista-pre-cadastrada.png" alt="Lista pré-cadastrada no PC">
+  </div>
+
   <h2>Recursos</h2>
   <div class="grid">
     <div class="card"><h3>🎮 Abas por console</h3><p>Mais de um PS5 cadastrado, cada um com nome, IP e portais próprios.</p></div>
-    <div class="card"><h3>🔎 Buscar PS5 na rede</h3><p>Encontra o console na rede local e preenche nome e IP. Ao trocar o IP, os portais acompanham sozinhos — ideal sem IP fixo.</p></div>
+    <div class="card"><h3>🔎 Buscar PS5 na rede</h3><p>Encontra o console na rede local — só lista quem responder nas duas portas juntas, 9021 (elfldr) e 8084 (Payload Manager) — e preenche nome e IP. Ao trocar o IP, os portais acompanham sozinhos — ideal sem IP fixo.</p></div>
     <div class="card"><h3>🧩 Lista pré-cadastrada</h3><p>Os gerenciadores mais usados prontos para adicionar, com opção de excluir itens e restaurar o padrão.</p></div>
     <div class="card"><h3>➕ Qualquer payload</h3><p>Cadastro manual sem lista fechada: nome, endereço, ícone, cor, nota e favorito.</p></div>
     <div class="card"><h3>🪟 Janelas e recentes</h3><p>Um gerenciador em tela cheia, abas a partir do segundo e barra de recentes opcional e reposicionável.</p></div>
