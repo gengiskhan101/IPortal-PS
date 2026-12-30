@@ -702,10 +702,11 @@ public class MainActivity extends Activity {
     }
 
     // ---- Busca de PS5 na rede (camadas, agrupamento fica no JS) ----
-    // Descoberta UDP 9302 (SRCH) + TCP nas portas dos gerenciadores +
-    // assinatura HTTP do Payload Manager. Na 9021 só conecta e fecha,
-    // nunca envia dados. Só sub-redes privadas /24 das interfaces.
-    private static final int[] SEARCH_PORTS = {8084, 9021, 7070, 10101, 8130, 9999, 8844, 9100};
+    // Descoberta UDP 9302 (SRCH) + TCP só nas portas 9021 (elfldr) e
+    // 8084 (Payload Manager), nessa ordem, + assinatura HTTP do
+    // Payload Manager. Outras portas geravam falso positivo. Na 9021
+    // só conecta e fecha, nunca envia dados. Só sub-redes /24 privadas.
+    private static final int[] SEARCH_PORTS = {9021, 8084};
 
     private static boolean isPrivateIpv4(byte[] a) {
         int b0 = a[0] & 0xFF, b1 = a[1] & 0xFF;
