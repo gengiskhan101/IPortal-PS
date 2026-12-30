@@ -22,6 +22,17 @@ test('agrupamento: descoberta + PM = confirmado, um item por IP', () => {
   assert.equal(r[0].services[0].name, 'Payload Manager');
 });
 
+test('busca: porta 8130 do PS5 Download Manager é testada e nomeada', () => {
+  assert.ok(Logic.SEARCH_PORTS.includes(8130));
+  assert.equal(Logic.SERVICE_NAMES[8130], 'PS5 Download Manager');
+  const r = Logic.groupSearchResults({
+    discovery: [], openPorts: [{ ip: '192.168.1.100', port: 8130 }],
+    payloadManager: []
+  });
+  assert.equal(r.length, 1);
+  assert.equal(r[0].services[0].name, 'PS5 Download Manager');
+});
+
 test('agrupamento: dois consoles = dois IPs, ordenados por pontuação', () => {
   const r = Logic.groupSearchResults({
     discovery: [],
@@ -219,7 +230,11 @@ test('backup round-trip: hiddenPresets vai e volta; backup antigo não apaga a l
   const app2 = loadApp({ ...seed, hiddenPresets: [] });
   assert.equal(app2.applyBackup(JSON.parse(exported), 'replace'), true);
   assert.deepEqual(app2.getState().hiddenPresets, ['cheatrunner', 'ps5-cleanup']);
-  assert.equal(app2.visiblePresets().length, 4);
+  assert.equal(app2.visiblePresets().length, 5);
+  // ordem da pré-cadastrada: Download Manager logo após o ShadowMountPlus
+  assert.deepEqual(app2.visiblePresets().map(p => p.name),
+    ['Payload Manager', 'Prospero Manager', 'ShadowMountPlus',
+     'PS5 Download Manager', 'PKG Manager']);
 
   // backup antigo (sem hiddenPresets): mantém a personalização atual
   const old = JSON.parse(exported);

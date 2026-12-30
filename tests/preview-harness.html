@@ -93,7 +93,8 @@ f.onload = () => {
         ev(`document.getElementById('app').innerHTML =
           '<style>.grid{grid-template-columns:1fr 1fr}.tile .ic{width:150px;height:150px;border-radius:34px}.tile .ic svg{width:112px;height:112px}.tile .ic img.ic-png{width:109px;height:109px}.tile .ic .ds-mask{width:118px}</style><h2>Ícones do Claudio</h2><div class="grid">' +
           [['gridpayload','Payload Manager','#f59e0b'],['orbitconsole','Prospero Manager','#0070d1'],
-           ['wizard','ShadowMountPlus','#8b5cf6'],['gamepad','CheatRunner','#ec4899'],
+           ['wizard','ShadowMountPlus','#8b5cf6'],['ps5download','PS5 Download Manager','#06b6d4'],
+           ['gamepad','CheatRunner','#ec4899'],
            ['package','PKG Manager','#14b8a6'],['cleanup','PS5 Cleanup','#22c55e']]
           .map(x=>'<div class="tile"><div class="ic" style="'+chipStyle(x[2])+'">'+ICONS[x[0]]+'</div><div class="nm">'+x[1]+'</div></div>').join('') +
           '</div>'`);
