@@ -58,7 +58,8 @@ const ICONS={
  download:svgWrap('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>'),
  upload:svgWrap('<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>'),
  shield:svgWrap('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>'),
- star:svgWrap('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>')
+ star:svgWrap('<path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8z"/>'),
+ trash:svgWrap('<path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/>')
 };
 // aliases de versões anteriores / backup da web
 ICONS.payload=ICONS.zap; ICONS.disc=ICONS.harddrive; ICONS.wand=ICONS.wizard;
@@ -559,7 +560,7 @@ function consoleModal(con,isFirst,prefill){
             :'<div class="hint">'+esc(t('searchOnlyNative'))+'</div>')+'</div>'
  +'<div class="row"><button class="btn" id="cCancel">'+esc(t('cancel'))+'</button>'
  +'<button class="btn primary" id="cSave">'+esc(t('save'))+'</button></div>'
- +(!isNew?'<div class="row" style="margin-top:10px"><button class="btn danger" id="cDelete" style="flex:1">🗑 '+esc(t('deleteThisPs5'))+'</button></div>':''));
+ +(!isNew?'<div class="row" style="margin-top:10px"><button class="btn danger" id="cDelete" style="flex:1">'+ICONS.trash+' '+esc(t('deleteThisPs5'))+'</button></div>':''));
  // Foco garantido no primeiro campo (bug do EXE: clicar não liberava digitar)
  const nameInput=m.querySelector('#cName');
  setTimeout(()=>{try{nameInput.focus();nameInput.setSelectionRange(nameInput.value.length,nameInput.value.length);}catch(e){}},30);
@@ -747,7 +748,7 @@ function presetModal(){
    +'<div class="grow"><b>'+esc(pr.name)+'</b><div class="port">'+esc(con.ip?con.ip+':':'')+pr.port+'</div></div>'
    +(added?'<button class="btn danger" data-remove="'+pr.id+'">'+esc(t('remove'))+'</button>'
           :'<button class="btn primary" data-add="'+pr.id+'">'+esc(t('add'))+'</button>')
-   +'<button class="preset-del" data-delete-preset="'+pr.id+'" title="'+esc(t('deletePreset'))+'" aria-label="'+esc(t('deletePreset'))+': '+esc(pr.name)+'">🗑</button>'
+   +'<button class="preset-del" data-delete-preset="'+pr.id+'" title="'+esc(t('deletePreset'))+'" aria-label="'+esc(t('deletePreset'))+': '+esc(pr.name)+'">'+ICONS.trash+'</button>'
    +'</div>';}).join('')
   :'<div class="empty">'+esc(t('presetListEmpty'))+'</div>')
  +'</div>'

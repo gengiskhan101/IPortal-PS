@@ -184,7 +184,9 @@ body[data-railpos="top"] .rail-sep,body[data-railpos="bottom"] .rail-sep{width:1
 .rail-x{position:absolute;top:1px;right:1px;width:21px;height:21px;border-radius:50%;background:var(--danger);color:#fff;font-size:15px;line-height:20px;text-align:center;z-index:4;box-shadow:0 2px 7px rgba(0,0,0,.4);cursor:pointer;animation:wtabIn .18s ease}
 body[data-railpos="top"] .rail-x,body[data-railpos="bottom"] .rail-x{top:0;right:0}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.preset-del{border:none;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:8px 4px;flex:none}
+.preset-del{border:none;background:none;color:var(--muted);cursor:pointer;padding:8px 4px;flex:none;display:flex;align-items:center}
+.preset-del svg{width:19px;height:19px}
+.btn.danger svg{width:16px;height:16px;vertical-align:-3px}
 .preset-del:active{transform:scale(.92)}
 /* Idioma em caixa dropdown: bandeira SVG + nome no proprio idioma */
 .lang-dropdown{position:relative}
