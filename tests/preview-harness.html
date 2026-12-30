@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>preview harness</title>
+<style>html,body{margin:0;height:100%}iframe{border:0;width:100vw;height:100vh;display:block}</style>
+</head><body>
+<iframe id="f"></iframe>
+<script>
+// Harness de prints (NÃO faz parte do app): injeta mock da ponte nativa
+// só aqui para fotografar a tela de busca; produção nunca simula busca.
+const q = new URLSearchParams(location.search);
+const screen = q.get('screen') || 'grade';
+const theme = q.get('theme') || 'night';
+const f = document.getElementById('f');
+f.src = '/www/index.html?demo=1&theme=' + theme;
+f.onload = () => {
+  const w = f.contentWindow;
+  const ev = code => w.eval(code);
+  w.IPortalNative = {
+    platform: 'electron',
+    saveFile: () => {}, pickFile: cb => cb(null),
+    cancelSearch: () => {},
+    searchPs5: (onProgress, cb) => {
+      if (screen === 'searching') {
+        onProgress({ phase: 'ports', pct: 46 });
+        return; // fica "procurando" para o print
+      }
+      onProgress({ phase: 'discovery', pct: 5 });
+      setTimeout(() => onProgress({ phase: 'ports', pct: 55 }), 120);
+      setTimeout(() => cb({
+        cancelled: false,
+        discovery: [{ ip: '192.168.1.100', name: 'PS5 da Sala', standby: false }],
+        openPorts: [
+          { ip: '192.168.1.100', port: 8084 }, { ip: '192.168.1.100', port: 9021 },
+          { ip: '192.168.1.100', port: 7070 }, { ip: '192.168.1.100', port: 10101 },
+          { ip: '192.168.1.87', port: 7070 }
+        ],
+        payloadManager: ['192.168.1.100']
+      }), 350);
+    }
+  };
+  setTimeout(() => {
+    try {
+      if (screen === 'addpayload') {
+        ev('portalModal(null)');
+        const m = w.document.querySelector('.modal');
+        if (m) m.scrollTop = 240;
+      } else if (screen === 'preset') {
+        ev('presetModal()');
+      } else if (screen === 'preset-hidden') {
+        ev("state.hiddenPresets=['cheatrunner'];presetModal()");
+      } else if (screen === 'backup') {
+        ev('backupModal()');
+      } else if (screen === 'railx') {
+        ev('(()=>{const c=activeConsole();openPortal(c.portals[0],c);' +
+           'openPortal(c.portals[1],c);minimizeBrowser();' +
+           'showRailClose(c.id+":"+c.portals[0].id);})()');
+      } else if (screen === 'portal-menu') {
+        ev('portalMenu(activeConsole().portals[0].id)');
+      } else if (screen === 'languages' || screen === 'languages-open') {
+        // Prints 86/87: barra lateral no novo padrão (desativada)
+        ev('state.railEnabled=false;state.railDefaultOffMigrated=true;render();settingsModal()');
+        if (screen === 'languages-open') {
+          const b = w.document.querySelector('#langToggle');
+          if (b) b.click();
+          const m = w.document.querySelector('.modal');
+          if (m) m.scrollTop = 0;
+        }
+      } else if (screen === 'railx-open' || screen === 'railx-recent' || screen === 'railx-after') {
+        // Sequência do X da barra (prints 90-92): aberto com X, recente
+        // (aba fechada) com X, e depois do X sem o item na barra.
+        const base = '(()=>{const c=activeConsole();state.railEnabled=true;' +
+           'state.railDefaultOffMigrated=true;render();';
+        if (screen === 'railx-open') {
+          ev(base + 'const p=c.portals[0];' +
+             'openWindows=[{id:c.id+":"+p.id,pid:p.id,cid:c.id,name:p.name,icon:p.icon,color:p.color}];' +
+             'activeWindowId=c.id+":"+p.id;browserVisible=false;render();' +
+             'showRailClose(c.id+":"+p.id);window.scrollTo(0,0);})()');
+        } else if (screen === 'railx-recent') {
+          ev(base + 'openPortal(c.portals[1],c);minimizeBrowser();' +
+             'showRailClose(c.id+":"+c.portals[0].id);})()');
+        } else {
+          ev(base + 'openPortal(c.portals[0],c);openPortal(c.portals[1],c);' +
+             'minimizeBrowser();closeWindow(c.id+":"+c.portals[0].id);})()');
+        }
+      } else if (screen === 'search' || screen === 'searching') {
+        ev('consoleModal(activeConsole())');
+        setTimeout(() => {
+          const b = w.document.querySelector('#cSearch');
+          if (b) b.click();
+        }, 150);
+      } else if (screen === 'console-edit') {
+        ev('consoleModal(activeConsole())');
+      } else if (screen === 'icons') {
+        ev(`document.getElementById('app').innerHTML =
+          '<style>.grid{grid-template-columns:1fr 1fr}.tile .ic{width:150px;height:150px;border-radius:34px}.tile .ic svg{width:112px;height:112px}.tile .ic img.ic-png{width:109px;height:109px}.tile .ic .ds-mask{width:118px}</style><h2>Ícones do Claudio</h2><div class="grid">' +
+          [['gridpayload','Payload Manager','#f59e0b'],['orbitconsole','Prospero Manager','#0070d1'],
+           ['wizard','ShadowMountPlus','#8b5cf6'],['gamepad','CheatRunner','#ec4899'],
+           ['package','PKG Manager','#14b8a6'],['cleanup','PS5 Cleanup','#22c55e']]
+          .map(x=>'<div class="tile"><div class="ic" style="'+chipStyle(x[2])+'">'+ICONS[x[0]]+'</div><div class="nm">'+x[1]+'</div></div>').join('') +
+          '</div>'`);
+      }
+    } catch (e) { document.title = 'HARNESS-ERROR ' + e.message; }
+    setTimeout(() => { document.title = 'READY'; }, 900);
+  }, 350);
+};
+</script>
+</body></html>
