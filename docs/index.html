@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPortal PS — Seu PS5 a um toque.</title>
+<meta name="description" content="Painel de atalhos para os gerenciadores e payloads do seu PS5 na rede local. Android e Windows. By Gengis Khan (Pérola Negra).">
+<link rel="icon" href="icon-512.png">
+<style>
+  :root{--bg:#070f22;--card:#0e1a36;--text:#eaf2ff;--muted:#9db4d8;--accent:#0070d1;--accent2:#2ea6ff;--border:#1d2f57}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(1000px 500px at 50% -100px,#12305f 0%,var(--bg) 60%);color:var(--text);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+  .wrap{max-width:960px;margin:0 auto;padding:48px 20px 64px;text-align:center}
+  .logo{width:128px;height:128px;border-radius:28px;box-shadow:0 12px 40px rgba(0,112,209,.45)}
+  h1{font-size:2.6rem;margin:18px 0 4px;letter-spacing:.5px}
+  .slogan{font-size:1.25rem;color:var(--accent2);font-weight:600}
+  .credit{color:var(--muted);margin-top:6px}
+  .symbols{font-size:1.1rem;letter-spacing:.6em;margin-top:14px}
+  .symbols .t{color:#3ddc84}.symbols .c{color:#ff5a5a}.symbols .x{color:#2ea6ff}.symbols .s{color:#ff7ad9}
+  .lead{max-width:680px;margin:26px auto 0;color:var(--muted);font-size:1.05rem}
+  .downloads{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:32px 0 8px}
+  .btn{display:inline-block;padding:14px 26px;border-radius:14px;background:var(--accent);color:#fff;
+       text-decoration:none;font-weight:700;font-size:1.05rem;box-shadow:0 8px 24px rgba(0,112,209,.4)}
+  .btn:hover{background:var(--accent2)}
+  .btn.alt{background:var(--card);border:1px solid var(--border);box-shadow:none}
+  .version{color:var(--muted);font-size:.9rem}
+  .shots{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;margin:44px 0 8px}
+  .shots img{width:210px;border-radius:18px;border:1px solid var(--border);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  h2{margin:52px 0 18px;font-size:1.6rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;text-align:left}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px}
+  .card h3{font-size:1.05rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.95rem}
+  table{margin:0 auto;border-collapse:collapse;background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+  th,td{padding:10px 22px;text-align:left}
+  th{background:#12234a}
+  td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .note{max-width:680px;margin:18px auto 0;color:var(--muted);font-size:.92rem}
+  footer{margin-top:60px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--border);padding-top:22px}
+  footer a{color:var(--accent2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <img class="logo" src="icon-512.png" alt="IPortal PS">
+  <h1>IPortal PS</h1>
+  <div class="slogan">Seu PS5 a um toque.</div>
+  <div class="credit">By Gengis Khan (Pérola Negra)</div>
+  <div class="symbols"><span class="t">△</span><span class="c">○</span><span class="x">✕</span><span class="s">□</span></div>
+
+  <p class="lead">Acesse os gerenciadores e payloads do seu PS5 direto do celular ou do PC,
+  na sua rede local — sem digitar IP e porta toda vez. Cadastre o console uma vez
+  (ou deixe o app encontrá-lo na rede) e abra cada gerenciador com um toque.</p>
+
+  <div class="downloads">
+    <a class="btn" href="https://github.com/gengiskhan101/IPortal-PS/releases/download/v0.1.0-beta/IPortal-PS-0.1.0-beta.apk">⬇ Baixar para Android (APK)</a>
+    <a class="btn" href="https://github.com/gengiskhan101/IPortal-PS/releases/download/v0.1.0-beta/IPortal-PS-0.1.0-beta-win64.zip">⬇ Baixar para Windows (ZIP)</a>
+    <a class="btn alt" href="https://github.com/gengiskhan101/IPortal-PS">Código-fonte no GitHub</a>
+  </div>
+  <div class="version">V0.1.0 beta · Android e Windows 64-bit portátil (sem instalar)</div>
+
+  <div class="shots">
+    <img src="screenshots/01-tela-inicial.png" alt="Tela inicial do IPortal PS">
+    <img src="screenshots/02-busca-ps5-na-rede.png" alt="Buscar PS5 na rede">
+    <img src="screenshots/03-adicionar-payload.png" alt="Adicionar payload">
+    <img src="screenshots/04-idiomas.png" alt="12 idiomas">
+  </div>
+
+  <h2>Recursos</h2>
+  <div class="grid">
+    <div class="card"><h3>🎮 Abas por console</h3><p>Mais de um PS5 cadastrado, cada um com nome, IP e portais próprios.</p></div>
+    <div class="card"><h3>🔎 Buscar PS5 na rede</h3><p>Encontra o console na rede local e preenche nome e IP. Ao trocar o IP, os portais acompanham sozinhos — ideal sem IP fixo.</p></div>
+    <div class="card"><h3>🧩 Lista pré-cadastrada</h3><p>Os gerenciadores mais usados prontos para adicionar, com opção de excluir itens e restaurar o padrão.</p></div>
+    <div class="card"><h3>➕ Qualquer payload</h3><p>Cadastro manual sem lista fechada: nome, endereço, ícone, cor, nota e favorito.</p></div>
+    <div class="card"><h3>🪟 Janelas e recentes</h3><p>Um gerenciador em tela cheia, abas a partir do segundo e barra de recentes opcional e reposicionável.</p></div>
+    <div class="card"><h3>🎨 4 temas · 🌍 12 idiomas</h3><p>Diurno, Noturno, Pérola Negra e PlayStation Clássico 30 anos. Backup, QR code e reordenar arrastando.</p></div>
+  </div>
+
+  <h2>Pré-cadastrados</h2>
+  <table>
+    <tr><th>Gerenciador</th><th>Porta</th></tr>
+    <tr><td>Payload Manager</td><td>8084</td></tr>
+    <tr><td>Prospero Manager</td><td>7070</td></tr>
+    <tr><td>ShadowMountPlus</td><td>10101</td></tr>
+    <tr><td>CheatRunner</td><td>9999</td></tr>
+    <tr><td>PKG Manager</td><td>8844</td></tr>
+    <tr><td>PS5 Cleanup</td><td>9100</td></tr>
+  </table>
+
+  <h2>Privacidade</h2>
+  <p class="note">Tudo fica no seu aparelho: sem conta, sem nuvem, sem telemetria.
+  O app só conversa com os endereços que você cadastra, na sua rede local.</p>
+
+  <h2>Avisos</h2>
+  <p class="note">Versão <strong>beta</strong>. No Android, a primeira instalação pede para permitir
+  apps de fonte desconhecida. No Windows, o SmartScreen pode avisar na primeira abertura
+  (Mais informações → Executar assim mesmo), pois o executável não tem assinatura comercial.
+  O IPortal PS não desbloqueia o console nem distribui payloads: ele só abre os serviços
+  web que já rodam no seu PS5, na sua rede.</p>
+
+  <footer>
+    <strong>IPortal PS</strong> · Seu PS5 a um toque. · By Gengis Khan (Pérola Negra)<br>
+    <a href="https://github.com/gengiskhan101/IPortal-PS/releases">Releases</a> ·
+    <a href="https://github.com/gengiskhan101/IPortal-PS/issues">Relatar problema ou sugerir</a> ·
+    <a href="https://github.com/gengiskhan101/IPortal-PS/blob/main/LICENSE">Licença GPL-3.0</a>
+  </footer>
+</div>
+</body>
+</html>
