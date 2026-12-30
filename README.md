@@ -22,6 +22,13 @@ na sua rede local — sem digitar IP e porta toda vez.
   <img src="docs/screenshots/04-idiomas.png" width="220" alt="Idiomas">
 </p>
 
+<p align="center"><b>No PC (Windows)</b></p>
+
+<p align="center">
+  <img src="docs/screenshots/07-pc-tela-inicial.png" width="460" alt="Tela inicial no PC">
+  <img src="docs/screenshots/08-pc-busca-ps5-na-rede.png" width="460" alt="Buscar PS5 na rede no PC">
+</p>
+
 ## O que é
 
 O IPortal PS é um painel de atalhos para os serviços web que rodam no PS5
@@ -35,7 +42,7 @@ Disponível para **Android (APK)** e **Windows 64-bit (portátil, sem instalar)*
 ## Recursos
 
 - 🎮 **Abas por console** — cadastre mais de um PS5, cada um com nome, IP e portais próprios
-- 🔎 **Buscar PS5 na rede** — encontra o console na rede local (descoberta do PS5 + portas dos gerenciadores) e preenche nome e IP; ideal para quem não usa IP fixo. Ao trocar o IP de um console, os endereços dos portais são atualizados sozinhos
+- 🔎 **Buscar PS5 na rede** — encontra o console na rede local — só lista o IP que responder nas duas portas juntas, 9021 (elfldr) e 8084 (Payload Manager); com mais de um PS5, cada um vira um resultado e preenche nome e IP; ideal para quem não usa IP fixo. Ao trocar o IP de um console, os endereços dos portais são atualizados sozinhos
 - 🧩 **Lista pré-cadastrada** — os gerenciadores mais usados já vêm prontos, só adicionar; dá para excluir itens da lista e restaurar o padrão
 - ➕ **Cadastro manual de qualquer payload** — nome, endereço (só a porta, IP:porta ou endereço completo), ícone, cor, nota e favorito. Novos apps aparecem toda hora: nada de lista fechada
 - 🪟 **Janelas e barra de recentes opcional** — um gerenciador em tela cheia; a partir do segundo, abas com nome. Barra de recentes reposicionável (lateral, superior ou inferior) e desligável
@@ -74,7 +81,7 @@ Baixe na página de **[Releases](https://github.com/gengiskhan101/IPortal-PS/rel
 
 ## Privacidade
 
-Tudo fica **no seu aparelho**: consoles, portais e ajustes são salvos localmente, sem conta, sem nuvem e sem telemetria. O app só conversa com os endereços que você cadastra, na sua rede local. A busca de PS5 varre apenas a sua sub-rede local procurando as portas dos gerenciadores — nenhum dado sai da rede.
+Tudo fica **no seu aparelho**: consoles, portais e ajustes são salvos localmente, sem conta, sem nuvem e sem telemetria. O app só conversa com os endereços que você cadastra, na sua rede local. A busca de PS5 varre apenas a sua sub-rede local procurando as portas 9021 (elfldr) e 8084 (Payload Manager) juntas no mesmo IP — nenhum dado sai da rede.
 
 ## Avisos honestos
 
