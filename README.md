@@ -51,6 +51,7 @@ Disponível para **Android (APK)** e **Windows 64-bit (portátil, sem instalar)*
 | Payload Manager | 8084 |
 | Prospero Manager | 7070 |
 | ShadowMountPlus | 10101 |
+| PS5 Download Manager | 8130 |
 | CheatRunner | 9999 |
 | PKG Manager | 8844 |
 | PS5 Cleanup | 9100 |
@@ -132,7 +133,8 @@ distribuídas também tenham o código-fonte aberto sob a mesma licença.
 
 **IPortal PS — "Your PS5 at a touch."** A shortcut panel for the web
 managers/payloads running on your jailbroken PS5 (Payload Manager, Prospero
-Manager, ShadowMountPlus, CheatRunner, PKG Manager, PS5 Cleanup and anything
+Manager, ShadowMountPlus, PS5 Download Manager, CheatRunner, PKG Manager,
+PS5 Cleanup and anything
 else you add manually). Register each console once — or let **Find PS5 on
 network** locate it on your LAN — and open every manager in its own in-app
 window, on **Android (APK)** or **Windows 64-bit (portable)**.

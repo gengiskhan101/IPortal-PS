@@ -28,7 +28,8 @@ cp "$ROOT/www/index.html" "$ROOT/www/app.js" "$ROOT/www/i18n.js" \
    "$ROOT/www/qrcode.js" "$ROOT/www/logic.js" "$ROOT/www/icon-512.png" \
    build/assets/www/
 cp "$ROOT/www/icons/plm.png" "$ROOT/www/icons/prospero.png" \
-   "$ROOT/www/icons/shadowmount.png" "$ROOT/www/icons/clean.png" \
+   "$ROOT/www/icons/shadowmount.png" "$ROOT/www/icons/download.png" \
+   "$ROOT/www/icons/clean.png" \
    build/assets/www/icons/
 "$BT/aapt2" compile --dir res -o build/compiled/res.zip
 "$BT/aapt2" link -o build/unsigned.apk -I "$AJAR" \
