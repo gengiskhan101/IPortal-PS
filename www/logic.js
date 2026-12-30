@@ -9,11 +9,13 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  const SEARCH_PORTS = [8084, 9021, 7070, 10101, 8130, 9999, 8844, 9100];
+  // Busca limitada a 9021 (elfldr) e 8084 (Payload Manager), nessa
+  // ordem: outras portas (7070 etc.) geravam falso positivo em
+  // aparelhos comuns da rede. Pré-cadastrados seguem todos no app;
+  // só o teste da busca é restrito a essas duas.
+  const SEARCH_PORTS = [9021, 8084];
   const SERVICE_NAMES = {
-    8084: 'Payload Manager', 9021: 'ELF Loader', 7070: 'Prospero Manager',
-    10101: 'ShadowMountPlus', 8130: 'PS5 Download Manager',
-    9999: 'CheatRunner', 8844: 'PKG Manager', 9100: 'PS5 Cleanup'
+    9021: 'ELF Loader', 8084: 'Payload Manager'
   };
 
   function parseIPv4(ip) {
@@ -72,9 +74,12 @@
   // Agrupa achados brutos da camada nativa por IP e pontua.
   // raw: {discovery:[{ip,name,standby,...}], openPorts:[{ip,port}],
   //       payloadManager:[ip,...]}
-  // Confirmado: descoberta UDP respondeu, OU assinatura do Payload
-  // Manager, OU 8084+9021 juntas, OU 3+ portas conhecidas no mesmo IP.
-  // O resto é "provável" — nunca listar serviço como se fosse aparelho.
+  // Só entra na lista o IP que responder nas DUAS portas juntas:
+  // 9021 (elfldr) aberta E 8084 com assinatura do Payload Manager
+  // confirmada. IP só com uma das portas não é listado. A descoberta
+  // UDP só fornece o nome do console, não substitui a confirmação.
+  // Com mais de um PS5 na rede, cada IP confirmado vira um resultado.
+  // Nunca listar serviço como se fosse aparelho.
   function groupSearchResults(raw) {
     raw = raw || {};
     const byIp = new Map();
@@ -115,13 +120,9 @@
       if (c.payloadManager) score += 50;
       if (c.ports.includes(9021)) score += 25;
       if (c.ports.includes(8084) && !c.payloadManager) score += 15;
-      const others = c.ports.filter(p => p !== 8084 && p !== 9021).length;
-      score += Math.min(24, others * 8);
       c.score = score;
-      c.confidence = (c.discovery || c.payloadManager ||
-        (c.ports.includes(8084) && c.ports.includes(9021)) ||
-        c.ports.length >= 3) ? 'confirmed' : 'probable';
-      if (score > 0) out.push(c);
+      c.confidence = 'confirmed';
+      if (c.payloadManager && c.ports.includes(9021)) out.push(c);
     });
     out.sort((a, b) => b.score - a.score || a.ip.localeCompare(b.ip, undefined, { numeric: true }));
     return out;
