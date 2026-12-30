@@ -1,6 +1,7 @@
 // IPortal PS — busca nativa de PS5 na rede local (Electron/Node).
-// Camadas: descoberta UDP 9302 (SRCH) + teste TCP das portas dos
-// gerenciadores + confirmação HTTP da assinatura do Payload Manager.
+// Camadas: descoberta UDP 9302 (SRCH) + teste TCP só das portas
+// 9021 (elfldr) e 8084 (Payload Manager), nessa ordem (Logic.SEARCH_PORTS),
+// + confirmação HTTP da assinatura do Payload Manager.
 // Na 9021 só conecta e fecha — nunca envia dados (é o ELF Loader).
 // Só varre sub-redes privadas /24 das interfaces locais.
 'use strict';
