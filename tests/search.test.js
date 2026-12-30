@@ -81,7 +81,7 @@ test('busca nativa: descoberta + portas + assinatura, agrupado', async () => {
       openPorts: raw.openPorts.map(o => ({ ip: o.ip, port: o.port === pmPort ? 8084 : 9021 })),
       payloadManager: raw.payloadManager
     });
-    assert.equal(grouped.length, 2); // descoberta .101 + serviços em 127.0.0.1 (teste)
+    assert.equal(grouped.length, 1); // só 127.0.0.1 tem 9021+8084 juntas; descoberta sozinha não lista
     assert.equal(grouped[0].confidence, 'confirmed');
   } finally {
     pm.close(); elf.close();

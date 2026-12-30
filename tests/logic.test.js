@@ -10,56 +10,74 @@ test('agrupamento: descoberta + PM = confirmado, um item por IP', () => {
   const r = Logic.groupSearchResults({
     discovery: [{ ip: '192.168.1.100', name: 'PS5 da Sala', standby: false }],
     openPorts: [
-      { ip: '192.168.1.100', port: 8084 }, { ip: '192.168.1.100', port: 9021 },
-      { ip: '192.168.1.100', port: 7070 }
+      { ip: '192.168.1.100', port: 8084 }, { ip: '192.168.1.100', port: 9021 }
     ],
     payloadManager: ['192.168.1.100']
   });
   assert.equal(r.length, 1);
   assert.equal(r[0].name, 'PS5 da Sala');
   assert.equal(r[0].confidence, 'confirmed');
-  assert.deepEqual(r[0].ports, [8084, 9021, 7070]);
-  assert.equal(r[0].services[0].name, 'Payload Manager');
+  assert.deepEqual(r[0].ports, [9021, 8084]); // 9021 primeiro
+  assert.equal(r[0].services[0].name, 'ELF Loader');
+  assert.equal(r[0].services[1].name, 'Payload Manager');
 });
 
-test('busca: porta 8130 do PS5 Download Manager é testada e nomeada', () => {
-  assert.ok(Logic.SEARCH_PORTS.includes(8130));
-  assert.equal(Logic.SERVICE_NAMES[8130], 'PS5 Download Manager');
-  const r = Logic.groupSearchResults({
-    discovery: [], openPorts: [{ ip: '192.168.1.100', port: 8130 }],
-    payloadManager: []
-  });
-  assert.equal(r.length, 1);
-  assert.equal(r[0].services[0].name, 'PS5 Download Manager');
-});
-
-test('agrupamento: dois consoles = dois IPs, ordenados por pontuação', () => {
+test('busca: só testa 9021 e 8084, nessa ordem; outras portas não contam', () => {
+  assert.deepEqual(Logic.SEARCH_PORTS, [9021, 8084]);
+  assert.equal(Logic.SERVICE_NAMES[9021], 'ELF Loader');
+  assert.equal(Logic.SERVICE_NAMES[8084], 'Payload Manager');
+  // Falso positivo real: aparelhos comuns com 7070/8130/etc. abertas
+  // não podem aparecer como PS5.
   const r = Logic.groupSearchResults({
     discovery: [],
-    openPorts: [
-      { ip: '192.168.1.50', port: 8084 }, { ip: '192.168.1.50', port: 9021 },
-      { ip: '192.168.1.60', port: 7070 }
-    ],
+    openPorts: [7070, 10101, 8130, 9999, 8844, 9100].map(port =>
+      ({ ip: '192.168.1.100', port })),
     payloadManager: []
   });
-  assert.equal(r.length, 2);
-  assert.equal(r[0].ip, '192.168.1.50');
-  assert.equal(r[0].confidence, 'confirmed'); // 8084+9021 juntas
-  assert.equal(r[1].confidence, 'probable');  // só Prospero
+  assert.equal(r.length, 0);
 });
 
-test('agrupamento: 8084 sozinha sem assinatura é provável, não confirmado', () => {
+test('agrupamento: dois consoles confirmados = dois resultados separados', () => {
   const r = Logic.groupSearchResults({
-    discovery: [], openPorts: [{ ip: '192.168.1.12', port: 8084 }], payloadManager: []
+    discovery: [
+      { ip: '192.168.1.50', name: 'PS5 da Sala', standby: false },
+      { ip: '192.168.1.60', name: 'PS5 do Quarto', standby: false }
+    ],
+    openPorts: [
+      { ip: '192.168.1.50', port: 9021 }, { ip: '192.168.1.50', port: 8084 },
+      { ip: '192.168.1.60', port: 9021 }, { ip: '192.168.1.60', port: 8084 }
+    ],
+    payloadManager: ['192.168.1.50', '192.168.1.60']
   });
-  assert.equal(r[0].confidence, 'probable');
+  assert.equal(r.length, 2);
+  assert.deepEqual(r.map(c => c.ip).sort(), ['192.168.1.50', '192.168.1.60']);
+  assert.ok(r.every(c => c.confidence === 'confirmed'));
+  assert.deepEqual(r.map(c => c.name).sort(), ['PS5 da Sala', 'PS5 do Quarto']);
 });
 
-test('agrupamento: assinatura PM confirma mesmo sem descoberta', () => {
+test('agrupamento: só uma das portas não entra na lista', () => {
+  const base = { discovery: [], payloadManager: [] };
+  assert.equal(Logic.groupSearchResults({ ...base,
+    openPorts: [{ ip: '192.168.1.60', port: 9021 }] }).length, 0);
+  assert.equal(Logic.groupSearchResults({ ...base,
+    openPorts: [{ ip: '192.168.1.60', port: 9021 },
+                { ip: '192.168.1.60', port: 8084 }] }).length, 0);
+  assert.equal(Logic.groupSearchResults({
+    discovery: [], openPorts: [{ ip: '192.168.1.60', port: 8084 }],
+    payloadManager: ['192.168.1.60'] }).length, 0);
+  assert.equal(Logic.groupSearchResults({
+    discovery: [{ ip: '192.168.1.60', name: 'PS5', standby: false }],
+    openPorts: [], payloadManager: [] }).length, 0);
+});
+
+test('agrupamento: 9021 + assinatura PM confirma mesmo sem descoberta', () => {
   const r = Logic.groupSearchResults({
-    discovery: [], openPorts: [{ ip: '192.168.1.100', port: 8084 }],
+    discovery: [],
+    openPorts: [{ ip: '192.168.1.100', port: 9021 },
+                { ip: '192.168.1.100', port: 8084 }],
     payloadManager: ['192.168.1.100']
   });
+  assert.equal(r.length, 1);
   assert.equal(r[0].confidence, 'confirmed');
   assert.equal(r[0].name, ''); // nunca "Payload Manager" como nome do aparelho
 });
