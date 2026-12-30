@@ -1,0 +1,30 @@
+# Chaves e segredos — NUNCA versionar
+*.keystore
+*.jks
+*.pem
+*.key
+.env
+.env.*
+
+# Dependências e ferramentas locais
+node_modules/
+tools/
+
+# Saídas de build
+dist/
+dist-*/
+build/
+build-anterior/
+android/build/
+*.apk
+*.apk.idsig
+*.aab
+*.zip
+*.exe
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
